@@ -1,5 +1,6 @@
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import { basHarfler, evRengi } from '../yardimcilar'; // ../ bir ust klasor, yardimcilar js proje kokunde
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { evRengi } from '../yardimcilar'; // ../ bir ust klasor, yardimcilar js proje kokunde
+import KarakterResmi from './KarakterResmi'; // ./ ayni klasor demek, ikisi de components icinde
 
 // bir karakterin kartini gosteren kendi ozel componentimiz
 // liste ve kaydedilenler ekraninda ayni kart kullanilacak, kod iki yerde tekrar etmesin diye ayri dosya
@@ -14,16 +15,9 @@ export default function KarakterKarti({ karakter, onPress }) {
       style={[styles.kart, { borderLeftColor: renk }]}
       onPress={onPress} // dokununca ekranin verdigi fonk calisir, kart nereye gidilecegini bilmez
     >
-      {/* karakter.image doluysa resim, bos metinse ('') bas harfli avatar gosterilir (ternary) */}
-      {karakter.image ? (
-        // Image resim gosterir, source={{ uri: adres }} internetteki resmi yukler
-        <Image source={{ uri: karakter.image }} style={styles.resim} />
-      ) : (
-        // avatar daire, arka plan rengi binanin rengi, icinde bas harfler
-        <View style={[styles.resim, styles.avatar, { backgroundColor: renk }]}>
-          <Text style={styles.avatarYazi}>{basHarfler(karakter.name)}</Text>
-        </View>
-      )}
+      {/* resim ya da bas harfli avatar, 56 piksellik daire. hangisi olacagina KarakterResmi karar veriyor
+          detay ekraninda da buyuk hali kullanildigi icin ayri componente tasindi */}
+      <KarakterResmi karakter={karakter} boyut={56} />
 
       {/* ad ve bina alt alta, resmin sagina */}
       <View style={styles.yazilar}>
@@ -47,10 +41,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderLeftWidth: 6,
   },
-  // genislik yukseklik 56, borderRadius yarisi (28) olunca tam daire olur
-  resim: { width: 56, height: 56, borderRadius: 28, backgroundColor: '#eee' },
-  avatar: { alignItems: 'center', justifyContent: 'center' }, // bas harfler dairenin ortasinda
-  avatarYazi: { color: 'white', fontSize: 20, fontWeight: 'bold' },
   yazilar: { marginLeft: 12, flex: 1 }, // flex 1 kalan genisligi kaplar, uzun ad tasmaz
   ad: { fontSize: 16, fontWeight: 'bold' },
   ev: { fontSize: 13, marginTop: 2 },
