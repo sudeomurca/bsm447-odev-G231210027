@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react'; // hook fonk.lari al 
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';//ekrana cizim yapan componentler
+import KarakterKarti from '../components/KarakterKarti'; // kendi yazdigimiz kart componenti, export default oldugu icin suslu parantezsiz
 
 const API_ADRESI = 'https://hp-api.onrender.com/api/characters/house/gryffindor';
 
 // disariya import edilebilen ana fonk orn appjs e
 export default function ListeEkrani({ navigation }) {
   //karakterler, apiden gelen karakter dizisi
-  // tate tanimlar ve [deger,degeri degistiren fonk] dizisini dondurur
+  // state tanimlar ve [deger,degeri degistiren fonk] dizisini dondurur
   const [karakterler, setKarakterler] = useState([]); 
   // istek suruyor mu, ekran acilirken istek atilcagindan default deger true
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null); // hata var mi basta yok null
   const [arama, setArama] = useState(''); // arama kutusuna yazilan metin basta bos 
 
-  // filtrelenmis state degil her renderda karakterler ve aramadan yeniden hesaplanir
+  // filtrelenmis state degil cunku karakterler ve arama statelerinden hesaplanabiliyor
   // filter fonk true dondugu elemanlardan yeni dizi dondurur asil dizi degismez
   // k her bir karakter, adini ve aranani kucuk harfe cevirip icinde geciyor mu  bakar
   // trim metnin basindaki ve sonundaki bosluklari siler
@@ -28,7 +29,7 @@ export default function ListeEkrani({ navigation }) {
     setYukleniyor(true);//istek basladi yukleniyor state i true
     setHata(null);//onceki denemeden hata varsa sifirla
 
-    try {//kodda hata oldugunda catche atla
+    try {//kodda hata oldugunda catche atla 
       //fetch adrese http get istegi atar ve bir response nesnesi dondurur
       // await istek bitene kadar bekleyip sonucu cevap degiskenine yazar
       const cevap = await fetch(API_ADRESI);
@@ -72,29 +73,26 @@ export default function ListeEkrani({ navigation }) {
   }
   // yukleme bittiyse ve hata yoksa listeyi dondur
   return (
-    // flatlistin ustune baska bilesenler koyacagimiz icin hepsini bir view icine aldik
+    // flatlistin ustune baska bilesenler koyacagimizdan hepsini view icine aldik
     <View style={styles.kap}>
-      {/* textinput kullanicinin yazi yazabildigi kutu */}
       <TextInput
         style={styles.aramaKutusu}
-        placeholder="Karakter ara..." // kutu bosken gorunen soluk yazi
+        placeholder="Karakter ara..." // kutu bosken yazar
         value={arama} // kutuda arama state i gorunur
         onChangeText={setArama} // her harf yazilinca yeni metin arama state ine yazilir ekran yeniden cizilir
       />
-      {/* length dizinin eleman sayisi, aramayla birlikte guncellenir */}
-      <Text style={styles.sayac}>{filtrelenmis.length} kayıt</Text>
+      {/* length dizi eleman sayisi, aramayla birlikte guncellenir */}
+      <Text style={styles.sayac}>{filtrelenmis.length} kayit</Text>
 
       <FlatList //sadece ekranda gorunen satirlar icin diziyi liste olarak cizer performanslidir
         data={filtrelenmis} // artik tum liste degil filtrelenmis liste gosterilir
         keyExtractor={(item) => item.id} //her satira benzersiz key react satir degisikliklerini keyle takip eder
         renderItem={({ item }) => ( // dizideki he releman icin cagrilir ve o satirin jsx ini dondurur
-          <Pressable
-            style={styles.satir}
+          <KarakterKarti
+            karakter={item} // karta prop olarak o satirin karakteri verilir
             // Detay adi appjs teki stack.screen name degeriyle ayni olmali diye
             onPress={() => navigation.navigate('Detay', { karakter: item })} // detay ekranina gec , detay ekranina karakter: item verisi gonderilir
-          >
-            <Text style={styles.ad}>{item.name}</Text>
-          </Pressable>
+          />
         )}
         // dizi bossa yani aramaya uyan karakter yoksa listenin yerine bu yazi cizilir
         ListEmptyComponent={<Text style={styles.bos}>Sonuç bulunamadı</Text>}
@@ -110,9 +108,6 @@ const styles = StyleSheet.create({//stil nesnelerini tanimlar style={styles.} di
   // paddingVertical alt ust, paddingHorizontal sag sol ic bosluk
   dugme: { backgroundColor: '#7f0909', paddingVertical: 10, paddingHorizontal: 20, borderRadius: 8 },
   dugmeYazi: { color: 'white', fontWeight: 'bold' },
-  // borderBottomWidth , borderBottomColor satir altlarinda 1 piksellik gri cizgi
-  satir: { padding: 16, borderBottomWidth: 1, borderBottomColor: '#eee' },
-  ad: { fontSize: 16 },
   kap: { flex: 1 }, // view tum ekrani kaplasin ki liste asagi kadar uzansin
   // borderWidth kenarlik kalinligi, borderColor kenarlik rengi, borderRadius kose yuvarlakligi
   aramaKutusu: { margin: 12, padding: 10, borderWidth: 1, borderColor: '#ccc', borderRadius: 8 },
