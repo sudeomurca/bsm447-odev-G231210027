@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import KarakterResmi from '../components/KarakterResmi';
 import { asaMetni, evRengi, patronusMetni, tarihMetni, turMetni } from '../yardimcilar';
+import { cikar, kaydedilenleriGetir, kaydet } from '../depolama'; // telefonda kayit tutan fonklar
 
 // detay ekrani: listede dokunulan karakterin ayrintilari
 // route: react navigation un verdigi prop, route.params navigate ile gonderilen veriyi tutar
@@ -16,6 +17,31 @@ export default function DetayEkrani({ route, navigation }) {
   useEffect(() => {
     navigation.setOptions({ title: karakter.name });
   }, [navigation, karakter]);
+
+  // karakter kaydedilenlerde mi, dugmenin yazisi buna gore degisir
+  const [kayitli, setKayitli] = useState(false);
+
+  // ekran acilinca bu karakter daha once kaydedilmis mi diye telefondaki kayitlara bak
+  // useEffect e verilen fonk async olamaz, o yuzden icinde async fonk tanimlayip hemen cagiriyoruz
+  useEffect(() => {
+    async function kontrolEt() {
+      const liste = await kaydedilenleriGetir();
+      // some dizide kosula uyan en az bir eleman varsa true doner, id ler ayniysa kayitli demek
+      setKayitli(liste.some((k) => k.id === karakter.id));
+    }
+    kontrolEt();
+  }, [karakter]);
+
+  // dugmeye dokununca: kayitliysa cikar degilse kaydet, sonra state i guncelle ki yazi degissin
+  async function dugmeyeBasildi() {
+    if (kayitli) {
+      await cikar(karakter.id);
+      setKayitli(false);
+    } else {
+      await kaydet(karakter);
+      setKayitli(true);
+    }
+  }
 
   // gosterilecek bilgiler, her biri { etiket, deger } nesnesi
   // degerler yardimcilar daki fonklarla turkceye ve tek satira cevriliyor
@@ -35,6 +61,11 @@ export default function DetayEkrani({ route, navigation }) {
       <KarakterResmi karakter={karakter} boyut={160} />
       <Text style={styles.ad}>{karakter.name}</Text>
       <Text style={[styles.ev, { color: renk }]}>{karakter.house}</Text>
+
+      {/* kaydet dugmesi, arka plani binanin renginde. yazi kayitli state ine gore secilir */}
+      <Pressable style={[styles.dugme, { backgroundColor: renk }]} onPress={dugmeyeBasildi}>
+        <Text style={styles.dugmeYazi}>{kayitli ? 'Kaydedilenlerden çıkar' : 'Kaydet'}</Text>
+      </Pressable>
 
       {/* bilgi kutusu, sol kenari binanin renginde (listedeki kart gibi) */}
       <View style={[styles.bilgiKutusu, { borderLeftColor: renk }]}>
@@ -61,6 +92,8 @@ const styles = StyleSheet.create({
   kap: { alignItems: 'center', padding: 20 },
   ad: { fontSize: 24, fontWeight: 'bold', marginTop: 14, textAlign: 'center' },
   ev: { fontSize: 16, marginTop: 4 },
+  dugme: { marginTop: 14, paddingVertical: 10, paddingHorizontal: 20, borderRadius: 8 },
+  dugmeYazi: { color: 'white', fontWeight: 'bold' },
   // alignSelf stretch kutu ortalanmasin tum genisligi kaplasin
   bilgiKutusu: {
     alignSelf: 'stretch',
