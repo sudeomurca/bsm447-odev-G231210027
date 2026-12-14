@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'; // hook fonk.lari al 
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';//ekrana cizim yapan componentler
 import KarakterKarti from '../components/KarakterKarti'; // kendi yazdigimiz kart componenti, export default oldugu icin suslu parantezsiz
+import { RENKLER } from '../yardimcilar'; // uygulamanin renk temasi
 
 const API_ADRESI = 'https://hp-api.onrender.com/api/characters/house/gryffindor';
 
@@ -54,7 +55,7 @@ export default function ListeEkrani({ navigation }) {
   if (yukleniyor) {
     return ( // ekrana ne cizilcegi tarif edilir
       <View style={styles.ortala}>
-        <ActivityIndicator size="large" color="#7f0909" />
+        <ActivityIndicator size="large" color={RENKLER.altin} />
         <Text style={styles.bilgi}>Yukleniyor…</Text>
       </View>
     );
@@ -103,14 +104,15 @@ export default function ListeEkrani({ navigation }) {
 
 const styles = StyleSheet.create({//stil nesnelerini tanimlar style={styles.} diye kullanilir yukarda
   ortala: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },//align yatayda justify dikeyde ortalar flex bos alani komple kaplar
-  bilgi: { marginTop: 10, color: 'gray' }, //margintop ustteki elemanla aradaki dis bosluk
-  hataYazi: { color: '#7f0909', textAlign: 'center', marginBottom: 12 }, 
+  bilgi: { marginTop: 10, color: RENKLER.gri }, //margintop ustteki elemanla aradaki dis bosluk
+  hataYazi: { color: RENKLER.altin, textAlign: 'center', marginBottom: 12 },
   // paddingVertical alt ust, paddingHorizontal sag sol ic bosluk
-  dugme: { backgroundColor: '#7f0909', paddingVertical: 10, paddingHorizontal: 20, borderRadius: 8 },
-  dugmeYazi: { color: 'white', fontWeight: 'bold' },
+  dugme: { backgroundColor: RENKLER.altin, paddingVertical: 10, paddingHorizontal: 20, borderRadius: 8 },
+  dugmeYazi: { color: RENKLER.bordo, fontWeight: 'bold' },
   kap: { flex: 1 }, // view tum ekrani kaplasin ki liste asagi kadar uzansin
   // borderWidth kenarlik kalinligi, borderColor kenarlik rengi, borderRadius kose yuvarlakligi
-  aramaKutusu: { margin: 12, padding: 10, borderWidth: 1, borderColor: '#ccc', borderRadius: 8 },
-  sayac: { marginHorizontal: 12, marginBottom: 4, color: 'gray' }, // marginHorizontal sag sol dis bosluk
-  bos: { textAlign: 'center', marginTop: 20, color: 'gray' },
+  // arka plan koyu oldugu icin kutuya krem zemin verildi yoksa yazilan siyah metin gorunmez
+  aramaKutusu: { margin: 12, padding: 10, borderWidth: 1, borderColor: RENKLER.altin, borderRadius: 8, backgroundColor: RENKLER.krem },
+  sayac: { marginHorizontal: 12, marginBottom: 4, color: RENKLER.gri }, // marginHorizontal sag sol dis bosluk
+  bos: { textAlign: 'center', marginTop: 20, color: RENKLER.gri },
 });

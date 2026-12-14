@@ -3,6 +3,7 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import KarakterKarti from '../components/KarakterKarti'; // listedeki kartin aynisi
 import { kaydedilenleriGetir } from '../depolama';
+import { RENKLER } from '../yardimcilar'; // uygulamanin renk temasi
 
 // kaydedilenler ekrani: detayda kaydedilen karakterleri telefondaki kayitlardan okuyup listeler
 export default function KaydedilenlerEkrani({ navigation }) {
@@ -45,6 +46,6 @@ export default function KaydedilenlerEkrani({ navigation }) {
 
 const styles = StyleSheet.create({
   kap: { flex: 1 },
-  sayac: { marginHorizontal: 12, marginTop: 12, marginBottom: 4, color: 'gray' },
-  bos: { textAlign: 'center', marginTop: 20, color: 'gray' },
+  sayac: { marginHorizontal: 12, marginTop: 12, marginBottom: 4, color: RENKLER.gri },
+  bos: { textAlign: 'center', marginTop: 20, color: RENKLER.gri },
 });

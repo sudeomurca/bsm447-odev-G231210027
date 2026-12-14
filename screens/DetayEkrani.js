@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import KarakterResmi from '../components/KarakterResmi';
-import { asaMetni, evRengi, patronusMetni, tarihMetni, turMetni } from '../yardimcilar';
+import { asaMetni, evRengi, patronusMetni, RENKLER, tarihMetni, turMetni } from '../yardimcilar';
 import { cikar, kaydedilenleriGetir, kaydet } from '../depolama'; // telefonda kayit tutan fonklar
 
 // detay ekrani: listede dokunulan karakterin ayrintilari
@@ -60,7 +60,8 @@ export default function DetayEkrani({ route, navigation }) {
       {/* ust kisim: buyuk resim ya da avatar, ad, bina. ayni component kartta 56 burada 160 boyutla */}
       <KarakterResmi karakter={karakter} boyut={160} />
       <Text style={styles.ad}>{karakter.name}</Text>
-      <Text style={[styles.ev, { color: renk }]}>{karakter.house}</Text>
+      {/* bina yazisi altin renkte, binanin bordo rengi koyu zeminde okunmuyordu */}
+      <Text style={styles.ev}>{karakter.house}</Text>
 
       {/* kaydet dugmesi, arka plani binanin renginde. yazi kayitli state ine gore secilir */}
       <Pressable style={[styles.dugme, { backgroundColor: renk }]} onPress={dugmeyeBasildi}>
@@ -90,20 +91,21 @@ export default function DetayEkrani({ route, navigation }) {
 const styles = StyleSheet.create({
   // ScrollView da ic duzen contentContainerStyle ile verilir, alignItems center hepsini yatayda ortalar
   kap: { alignItems: 'center', padding: 20 },
-  ad: { fontSize: 24, fontWeight: 'bold', marginTop: 14, textAlign: 'center' },
-  ev: { fontSize: 16, marginTop: 4 },
-  dugme: { marginTop: 14, paddingVertical: 10, paddingHorizontal: 20, borderRadius: 8 },
-  dugmeYazi: { color: 'white', fontWeight: 'bold' },
+  ad: { fontSize: 24, fontWeight: 'bold', marginTop: 14, textAlign: 'center', color: RENKLER.krem },
+  ev: { fontSize: 16, marginTop: 4, color: RENKLER.altin },
+  // dugmenin bordo zemini koyu arka planda kaybolmasin diye altin kenarlik
+  dugme: { marginTop: 14, paddingVertical: 10, paddingHorizontal: 20, borderRadius: 8, borderWidth: 1, borderColor: RENKLER.altin },
+  dugmeYazi: { color: RENKLER.krem, fontWeight: 'bold' },
   // alignSelf stretch kutu ortalanmasin tum genisligi kaplasin
   bilgiKutusu: {
     alignSelf: 'stretch',
-    backgroundColor: 'white',
+    backgroundColor: RENKLER.krem,
     borderRadius: 8,
     borderLeftWidth: 6,
     padding: 14,
     marginTop: 20,
   },
-  satir: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#eee' }, // satirlar arasinda ince cizgi
+  satir: { paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: RENKLER.gri }, // satirlar arasinda ince cizgi
   etiket: { fontSize: 13, color: 'gray' }, // ustte kucuk gri etiket
   deger: { fontSize: 16, marginTop: 2 }, // altinda deger
   bos: { color: 'gray', textAlign: 'center' },

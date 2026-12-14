@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native'; // tum nav sarar
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'; // alt sekme cubugunu yapar
 import { createNativeStackNavigator } from '@react-navigation/native-stack'; // ekranlari stack yapar
 import { Ionicons } from '@expo/vector-icons';
+import { RENKLER } from './yardimcilar'; // uygulamanin renk temasi
 
 // ekranlarin dosya yollari
 import ListeEkrani from './screens/ListeEkrani';
@@ -28,8 +29,12 @@ function Sekmeler() {
           // secili ikonu ekrana ciz
           return <Ionicons name={iconName} size={size} color={color} />;
         },
-        tabBarActiveTintColor: '#7f0909', //secili sekme rengi
-        tabBarInactiveTintColor: 'gray', //secili olmayan sekme rengi
+        tabBarActiveTintColor: RENKLER.altin, //secili sekme rengi
+        tabBarInactiveTintColor: RENKLER.gri, //secili olmayan sekme rengi
+        tabBarStyle: { backgroundColor: RENKLER.bordo }, // alt sekme cubugunun arka plani
+        headerStyle: { backgroundColor: RENKLER.bordo }, // ustteki baslik cubugunun arka plani
+        headerTintColor: RENKLER.altin, // baslik yazisinin rengi
+        sceneStyle: { backgroundColor: RENKLER.koyuBordo }, // sekme ekranlarinin arka plani
       })}
     >
       {/* alt sekme cubugunda gorunecek sekmeler*/}
@@ -45,13 +50,23 @@ function Sekmeler() {
 export default function App() {
   return (// Stackte sekmeler altta, detay ekrani uste acilir 
     <NavigationContainer>
-      <Stack.Navigator> 
-        <Stack.Screen name="Sekmeler" component={Sekmeler} options={{ headerShown: false }} /> {
-        /*yiginin en altinda alt sekmeler sayfasi,
+      {/* screenOptions buradaki tum ekranlara ayni ayari verir, detay ekraninin basligi ve arka plani
+          contentStyle stack ekraninin arka plani (tabdaki sceneStyle in karsiligi) */}
+      <Stack.Navigator
+        screenOptions={{
+          headerStyle: { backgroundColor: RENKLER.bordo },
+          headerTintColor: RENKLER.altin, // baslik yazisi ve geri oku
+          contentStyle: { backgroundColor: RENKLER.koyuBordo },
+        }}
+      >
+        {/*yiginin en altinda alt sekmeler sayfasi,
          sekmeler adini false yap zaten tab basligi olan gryfindor yeter stackinkini kullanmiyoruz*/}
-        <Stack.Screen name="Detay" component={DetayEkrani} /> {/*uste bincek detay ekrani*/}
+        <Stack.Screen name="Sekmeler" component={Sekmeler} options={{ headerShown: false }} />
+        {/*uste bincek detay ekrani*/}
+        <Stack.Screen name="Detay" component={DetayEkrani} />
       </Stack.Navigator>
-      <StatusBar style="auto" />
+      {/* telefonun en ustundeki saat ve pil yazilari, light ile acik renk olur koyu basligin ustunde gorunur */}
+      <StatusBar style="light" />
     </NavigationContainer>
   );
 }

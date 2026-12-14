@@ -2,10 +2,21 @@
 // export (defaultsuz) bir dosyadan birden fazla sey disari verilebilir
 // alan dosya import { evRengi, basHarfler } from '../yardimcilar' diye suslu parantezle alir
 
+// uygulamanin renk temasi, gryffindor armasindaki renkler
+// bir rengi degistirmek icin sadece burayi degistirmek yeter, kullanan her yer degisir
+// kullanimi: RENKLER.altin yazinca '#d3a625' gelir
+export const RENKLER = {
+  bordo: '#740001', // baslik ve alt sekme cubugu
+  koyuBordo: '#4a0a12', // ekranlarin arka plani
+  altin: '#d3a625', // secili sekme, baslik yazisi, dugmeler
+  gri: '#a7a9ac', // secili olmayan sekme, kucuk bilgi yazilari
+  krem: '#f3e9d2', // kartlar, arama kutusu, bilgi kutusu
+};
+
 // her binanin rengi, nesne anahtar: deger seklinde tutar
-// EV_RENKLERI['Gryffindor'] yazinca '#7f0909' gelir
+// EV_RENKLERI['Gryffindor'] yazinca '#740001' gelir
 export const EV_RENKLERI = {
-  Gryffindor: '#7f0909',
+  Gryffindor: '#740001',
   Slytherin: '#1a472a',
   Ravenclaw: '#0e1a40',
   Hufflepuff: '#ecb939',

@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { evRengi } from '../yardimcilar'; // ../ bir ust klasor, yardimcilar js proje kokunde
+import { evRengi, RENKLER } from '../yardimcilar'; // ../ bir ust klasor, yardimcilar js proje kokunde
 import KarakterResmi from './KarakterResmi'; // ./ ayni klasor demek, ikisi de components icinde
 
 // bir karakterin kartini gosteren kendi ozel componentimiz
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
   kart: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'white',
+    backgroundColor: RENKLER.krem,
     marginHorizontal: 12,
     marginVertical: 5,
     padding: 10,
