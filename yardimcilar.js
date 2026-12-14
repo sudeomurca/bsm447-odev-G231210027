@@ -13,18 +13,11 @@ export const RENKLER = {
   krem: '#f3e9d2', // kartlar, arama kutusu, bilgi kutusu
 };
 
-// her binanin rengi, nesne anahtar: deger seklinde tutar
-// EV_RENKLERI['Gryffindor'] yazinca '#740001' gelir
-export const EV_RENKLERI = {
-  Gryffindor: '#740001',
-  Slytherin: '#1a472a',
-  Ravenclaw: '#0e1a40',
-  Hufflepuff: '#ecb939',
-};
-
-// binanin rengini dondurur, listede olmayan ya da bos bina gelirse gri
+// binanin rengini dondurur, kart kenari ve avatar bu renkte (konu karti: binaya gore kart rengi)
+// uygulamada sadece gryffindor var, o yuzden gryffindor bordo, baska ya da bos bina gelirse gri
 export function evRengi(ev) {
-  return EV_RENKLERI[ev] || 'gray'; //yoksa gri kullanilir
+  if (ev === 'Gryffindor') return RENKLER.bordo;
+  return RENKLER.gri; //yoksa gri kullanilir
 }
 
 // adin bas harflerini dondurur orn Harry Potter ise HP doner

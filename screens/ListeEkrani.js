@@ -40,7 +40,7 @@ export default function ListeEkrani({ navigation }) {
       const veri = await cevap.json(); // json() cevap govdesineki json metnini js dizisine cevirir
       setKarakterler(veri); //gelen dizi state e yazilir ekran yeniden cizilir liste gorulur
     } catch (e) { //hata varsa calisir e hata nesnesi
-      setHata('Veriler alinamadi. Internet baglantini kontrol et.');
+      setHata('Veriler alınamadı. İnternet bağlantını kontrol et.');
     } finally { //try veya catch sonrasi her durumda calisir
       setYukleniyor(false); // istek bitti yukleniyor state false yap
     }
@@ -56,7 +56,7 @@ export default function ListeEkrani({ navigation }) {
     return ( // ekrana ne cizilcegi tarif edilir
       <View style={styles.ortala}>
         <ActivityIndicator size="large" color={RENKLER.altin} />
-        <Text style={styles.bilgi}>Yukleniyor…</Text>
+        <Text style={styles.bilgi}>Yükleniyor…</Text>
       </View>
     );
   }
@@ -83,7 +83,7 @@ export default function ListeEkrani({ navigation }) {
         onChangeText={setArama} // her harf yazilinca yeni metin arama state ine yazilir ekran yeniden cizilir
       />
       {/* length dizi eleman sayisi, aramayla birlikte guncellenir */}
-      <Text style={styles.sayac}>{filtrelenmis.length} kayit</Text>
+      <Text style={styles.sayac}>{filtrelenmis.length} kayıt</Text>
 
       <FlatList //sadece ekranda gorunen satirlar icin diziyi liste olarak cizer performanslidir
         data={filtrelenmis} // artik tum liste degil filtrelenmis liste gosterilir

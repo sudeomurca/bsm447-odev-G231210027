@@ -25,7 +25,7 @@ export default function KaydedilenlerEkrani({ navigation }) {
 
   return (
     <View style={styles.kap}>
-      <Text style={styles.sayac}>{kaydedilenler.length} kayit</Text>
+      <Text style={styles.sayac}>{kaydedilenler.length} kayıt</Text>
 
       <FlatList
         data={kaydedilenler}
