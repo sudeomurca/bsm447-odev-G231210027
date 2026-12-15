@@ -10,6 +10,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.sudeomurca.gryffindorrehberi",
       "adaptiveIcon": {
         "backgroundColor": "#740001",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -31,6 +32,12 @@
           "backgroundColor": "#4a0a12"
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "4430d0ed-4e2b-438b-a16c-f1bd0af04b25"
+      }
+    },
+    "owner": "sudeomurcaa"
   }
 }
